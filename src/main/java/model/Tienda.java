@@ -1,7 +1,6 @@
 package model;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -78,7 +77,7 @@ public class Tienda {
     public Optional<Cliente> buscarCliente(String cedula) {
         return listaClientes.stream().filter(c -> c.getCedula().equals(cedula)).findFirst();
     }
-    public String añadirCliente(Cliente cliente) {
+    public String agregarCliente(Cliente cliente) {
         Optional<Cliente> encontrado = buscarCliente(cliente.getCedula());
         if(encontrado.isPresent())  return "El cliente ya se encuentra registrado";
         listaClientes.add(cliente);

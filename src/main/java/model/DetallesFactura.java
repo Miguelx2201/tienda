@@ -5,9 +5,9 @@ public class DetallesFactura {
     private double subtotal;
     private Producto producto;
 
-    public DetallesFactura(int cantidad, double subtotal, Producto producto) {
+    public DetallesFactura(int cantidad, Producto producto) {
         this.cantidad = cantidad;
-        this.subtotal = subtotal;
+        this.subtotal = cantidad*producto.getPrecio();
         this.producto = producto;
     }
 
