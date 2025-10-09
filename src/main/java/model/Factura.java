@@ -47,4 +47,9 @@ public class Factura {
     public void setListaDetallesFactura(ArrayList<DetallesFactura> listaDetallesFactura) {
         this.listaDetallesFactura = listaDetallesFactura;
     }
+    public double calcularTotal() {
+        double total = listaDetallesFactura.stream().mapToDouble(DetallesFactura::getSubtotal).sum();
+        total -= cliente.calcularDescuento(total);
+        return total;
+    }
 }

@@ -90,6 +90,7 @@ public class Tienda {
         listaClientes.remove(encontrado.get());
         return "El cliente fue eliminado exitosamente";
     }
+    //Actualizar cliente frecuente
     public String actualizarCliente(ClienteFrecuente cliente,String nombre, String cedula, String direccion,
                                     int puntosFidelidad ) {
         if(cliente == null) return "Seleccione un cliente valido para actualizar sus datos";
@@ -99,6 +100,7 @@ public class Tienda {
         if( puntosFidelidad > 0) cliente.setPuntosFidelidad(puntosFidelidad);
         return "El cliente ha sido actualizado exitosamente";
     }
+    //Actualizar cliente corporativo
     public String actualizarCliente(ClienteCorporativo cliente,String nombre, String cedula, String direccion, String nit, double descuento) {
         if(cliente == null) return "Seleccione un cliente valido para actualizar sus datos";
         if(nombre != null) cliente.setNombre(nombre);
@@ -140,6 +142,7 @@ public class Tienda {
         producto.setGarantia(garantia);
         return "El producto ha sido actualizado exitosamente";
     }
+    //CRUD Factura
     public Optional<Factura> buscarFactura(String numero) {
         return listaFacturas.stream().filter(f -> f.getNumero().equals(numero)).findFirst();
     }
